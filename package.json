@@ -1,0 +1,14 @@
+{
+  "name": "reelief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Clean up your Instagram saved reels: swipe to sort, turn saves into recipe cards, places and workouts, and unsave the rest.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

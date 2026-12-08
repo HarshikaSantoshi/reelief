@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Reelief</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top"><a class="brand" href="/"><span class="mark">✦</span> Reelief</a></header>
+      <h1 style="font-size: 2.4rem">Privacy</h1>
+      <p class="muted">Last updated December 6, 2026.</p>
+      <h2>The short version</h2>
+      <p>Your saves stay in your browser. There are no accounts, no database of your saves, and no tracking.</p>
+      <h2>What's stored, and where</h2>
+      <ul>
+        <li><strong>Your export</strong> (links to the posts you saved, the creators' handles, and when you saved them) is read in your browser and kept in this browser's own storage (IndexedDB), along with your sorting, lists and progress. It never goes to Reelief's server.</li>
+        <li><strong>Clear everything</strong> at the bottom of the app deletes all of it from this browser.</li>
+      </ul>
+      <h2>What's sent to the AI</h2>
+      <ul>
+        <li><strong>Suggest with AI</strong> sends the handles of the accounts you saved from, how many reels each, and the opening of up to two of their captions (public text from their posts) to Google's Gemini API to suggest a category. No links or dates.</li>
+        <li><strong>Add details</strong> sends only the caption you paste or the screenshot you choose, to turn it into a recipe card, place, workout or note.</li>
+        <li>Reelief uses Gemini's API. On Google's free tier, Google may use what's sent to improve its products, so don't paste anything private into the caption box or include it in screenshots.</li>
+      </ul>
+      <h2>Instagram</h2>
+      <p>Reelief doesn't log in to Instagram or read anything from your account. Reels play through Instagram's own embed, which is loaded from Instagram and covered by Instagram's privacy policy. Reelief can't unsave posts for you; you do that in Instagram.</p>
+      <h2>Limits</h2>
+      <p>To keep it free, AI features have hourly and daily limits. Your IP address is used only to count that, for one hour.</p>
+      <p><a href="/">Back to Reelief</a> · <a href="https://github.com/HarshikaSantoshi/reelief/issues">Questions</a></p>
+    </main>
+  </body>
+</html>

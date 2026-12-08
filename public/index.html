@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Reelief: clean up your saved reels</title>
+    <meta name="description" content="Hundreds of saved reels you never look at? Swipe through them, turn the good ones into recipe cards, places and workouts, and unsave the rest." />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <a class="brand" href="/" aria-label="Reelief home"><span class="mark" aria-hidden="true">✦</span> Reelief</a>
+        <p id="progress" class="progress" hidden></p>
+      </header>
+
+      <!-- start -->
+      <section id="start" class="start">
+        <h1>You saved it for a reason.<br /><em>Let's find out what it was.</em></h1>
+        <p class="lede">Hundreds of saved reels you never look at again? Swipe through them, turn the good ones into recipe cards, places to go and workouts, and unsave the rest.</p>
+
+        <label id="drop" class="drop" tabindex="0">
+          <input id="file" type="file" accept=".json,application/json" multiple class="sr-only" />
+          <span class="drop-title">Drop your Instagram export here</span>
+          <span class="drop-sub">Select both <em>saved_posts.json</em> and <em>saved_collections.json</em> (Ctrl + click), or drop them together</span>
+        </label>
+        <p class="or">No export yet? <button id="sample" class="link" type="button">Try it with sample saves</button></p>
+
+        <details class="howto" open>
+          <summary>How to get your export (about 5 minutes)</summary>
+          <ol>
+            <li>Instagram → your profile → <strong>☰</strong> → <strong>Accounts Center</strong> → <strong>Your information and permissions</strong> → <strong>Download your information</strong>.</li>
+            <li><strong>Download or transfer information</strong> → your Instagram account → <strong>Some of your information</strong> → tick only <strong>Saved</strong>.</li>
+            <li><strong>Download to device</strong>, format <strong>JSON</strong>, date range <strong>All time</strong>. You'll get an email when it's ready.</li>
+            <li>Unzip it and find <em>your_instagram_activity/saved/saved_posts.json</em>.</li>
+          </ol>
+        </details>
+        <p class="fine">Your saves stay in this browser. Only creator handles, and captions or screenshots you choose to add, are sent to the AI. <a href="/privacy.html">Privacy</a></p>
+      </section>
+
+      <!-- app -->
+      <section id="app" hidden>
+        <nav class="tabs" role="tablist">
+          <button role="tab" data-tab="sort">Sort creators</button>
+          <button role="tab" data-tab="triage">Triage <span class="count" data-count="new"></span></button>
+          <button role="tab" data-tab="lists">Lists <span class="count" data-count="kept"></span></button>
+          <button role="tab" data-tab="unsave">Unsave <span class="count" data-count="toUnsave"></span></button>
+        </nav>
+
+        <div id="tab-sort" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Sort by creator first</h2>
+              <p class="muted">One choice sorts every reel from that account. You can still change any reel later.</p>
+            </div>
+            <div class="row">
+              <button id="suggest" class="btn" type="button">✦ Suggest with AI</button>
+              <button id="apply-all" class="btn ghost" type="button" hidden>Use all suggestions</button>
+            </div>
+          </div>
+          <p id="sort-msg" class="msg" role="status"></p>
+          <div id="collections-box" hidden>
+            <h3 class="section">Your collections</h3>
+            <ul id="collections" class="creators"></ul>
+            <h3 class="section">Creators</h3>
+          </div>
+          <ul id="creators" class="creators"></ul>
+        </div>
+
+        <div id="tab-triage" class="panel" hidden>
+          <div id="card-wrap"></div>
+        </div>
+
+        <div id="tab-lists" class="panel" hidden>
+          <div class="panel-head">
+            <div class="toggle" role="radiogroup" aria-label="Group your lists">
+              <button type="button" data-group="category" aria-pressed="true">By category</button>
+              <button type="button" data-group="creator" aria-pressed="false">By creator</button>
+            </div>
+            <button id="copy-list" class="btn ghost small" type="button">Copy this list</button>
+          </div>
+          <div class="chips" id="list-cats" role="tablist"></div>
+          <div id="list"></div>
+        </div>
+
+        <div id="tab-unsave" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Let them go</h2>
+              <p class="muted">Instagram doesn't let other apps unsave for you, so open each one and tap the bookmark. Tick it off here as you go.</p>
+            </div>
+          </div>
+          <div class="bar"><span id="unsave-bar"></span></div>
+          <div id="run" class="run">
+            <button id="run-start" class="btn" type="button">▶ Start an unsave run</button>
+            <p class="muted small">Each reel opens in a new tab. Tap the bookmark there, close the tab (Ctrl + W), and press Enter here for the next one.</p>
+          </div>
+          <ul id="unsave" class="groups"></ul>
+        </div>
+
+        <footer class="app-foot">
+          <button id="add-more" class="link" type="button">Import another file</button> ·
+          <button id="reset" class="link" type="button">Clear everything</button> ·
+          <a href="/privacy.html">Privacy</a> · <a href="https://github.com/HarshikaSantoshi/reelief">Code</a>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
