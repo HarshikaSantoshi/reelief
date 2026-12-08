@@ -210,7 +210,7 @@ const el = (tag, cls, text) => {
 const post = async (path, body) => {
   const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+  if (!res.ok) throw new Error(data.error || (res.status === 504 ? "Google's AI is slow right now. Try again in a minute." : "Something went wrong. Try again."));
   return data;
 };
 
